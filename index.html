@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>목포 부부한의원 의료진 통합 포털</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    :root {
+      --bg-dark: #111827;
+      --bg-dark-hover: #1f2937;
+      --bg-dark-active: #2563eb;
+      --sidebar-width: 260px;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    button, input, select, textarea, a {
+      font-family: inherit;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background: #0f172a;
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+    }
+
+    /* 좌측 통합 사이드바 */
+    .sidebar {
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--bg-dark);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .brand {
+      padding: 22px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+      transition: background 0.2s ease;
+      user-select: none;
+    }
+    .brand:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+      background: #000;
+    }
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: 3px;
+      letter-spacing: -0.01em;
+    }
+
+    /* 네비게이션 메뉴 목록 */
+    .nav-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .nav-container::-webkit-scrollbar {
+      width: 5px;
+    }
+    .nav-container::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+
+    /* 최상단 종합 대시보드 홈 버튼 */
+    .nav-home-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 14px;
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: #93c5fd;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+    .nav-home-btn:hover {
+      background: rgba(37, 99, 235, 0.25);
+      color: #ffffff;
+      border-color: rgba(96, 165, 250, 0.5);
+      transform: translateY(-1px);
+    }
+    .nav-home-btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      border-color: #3b82f6;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+    .nav-home-btn .home-icon {
+      font-size: 16px;
+    }
+    .nav-home-btn .home-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      letter-spacing: 0.05em;
+    }
+
+    .menu-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.08);
+      margin-bottom: 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+
+    .group-header:hover {
+      background: rgba(37, 99, 235, 0.18);
+      color: #bfdbfe;
+    }
+
+    .group-header .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .group-header .icon {
+      font-size: 15px;
+    }
+
+    .group-header .chevron {
+      font-size: 10px;
+      color: #60a5fa;
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .group-header.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+
+    .sub-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.2s ease;
+    }
+
+    .sub-menu.collapsed {
+      display: none;
+    }
+
+    .sub-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      margin-left: 14px;
+      padding: 12px 6px 4px 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: calc(100% - 14px);
+      margin-left: 14px;
+      padding: 9px 12px;
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item .external-icon {
+      margin-left: auto;
+      font-size: 11px;
+      color: #64748b;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item:hover .external-icon {
+      color: #93c5fd;
+      transform: translate(1px, -1px);
+    }
+
+    .nav-item:hover {
+      background: var(--bg-dark-hover);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: var(--bg-dark-active);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+    }
+
+    .nav-item .bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #64748b;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item:hover .bullet {
+      background: #94a3b8;
+    }
+
+    .nav-item.active .bullet {
+      background: #ffffff;
+      box-shadow: 0 0 6px #fff;
+    }
+
+    /* 사이드바 하단 상태 */
+    .sidebar-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-color);
+      background: rgba(0, 0, 0, 0.15);
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+    }
+
+    /* 우측 메인 뷰포트 */
+    .main-viewport {
+      flex: 1;
+      height: 100vh;
+      background: #ffffff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .iframe-wrapper {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .app-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: none;
+      background: #ffffff;
+    }
+
+    .app-frame.active {
+      display: block;
+    }
+
+    /* ====================================================
+       종합 대시보드 뷰 전용 스타일 (Native View)
+       ==================================================== */
+    .dashboard-view {
+      display: none;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 28px 32px 60px 32px;
+      box-sizing: border-box;
+    }
+    .dashboard-view.active {
+      display: block;
+    }
+    .dashboard-view::-webkit-scrollbar {
+      width: 8px;
+    }
+    .dashboard-view::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    /* 대시보드 상단 배너 */
+    .dash-header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border-radius: 16px;
+      padding: 24px 28px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .dash-header-left .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #93c5fd;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .dash-header-left h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+    .dash-header-left p {
+      font-size: 13px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dash-header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dash-clock-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 18px;
+      border-radius: 12px;
+      text-align: right;
+    }
+    .dash-clock-box .date {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #94a3b8;
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+    .dash-clock-box .time {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #38bdf8;
+      letter-spacing: 0.02em;
+    }
+    .dash-clock-box .status {
+      font-size: 11.5px;
+      color: #a7f3d0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    /* ====================================================
+       오늘의 의료진 (좌측 안내카드 + 우측 4개 정사각형 카드) - 슬림 & 콤팩트
+       ==================================================== */
+    .today-doctors-section {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px) {
+      .today-doctors-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 좌측: 오늘의 의료진 요약 카드 (의료진 공지사항 카드와 1:1 완벽 정렬) */
+    .today-summary-card {
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 22px 20px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.25);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+    .today-summary-card .title-group {
+      padding-top: 6px;
+    }
+    .today-summary-card::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.35) 0%, rgba(37, 99, 235, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .summary-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      margin-bottom: 3px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .summary-date {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .summary-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-bottom: 22px;
+    }
+    .summary-stat .count {
+      font-size: 28px;
+      font-weight: 900;
+      color: #38bdf8;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    .summary-stat .unit {
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .summary-foot {
+      margin-top: auto;
+    }
+    .summary-link-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #bfdbfe;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .summary-link-btn:hover {
+      background: rgba(37, 99, 235, 0.3);
+      border-color: #3b82f6;
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* 우측: 4개 정사각형 카드 그리드 (상하폭 축소 및 콤팩트 패딩) */
+    .today-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+    @media (max-width: 1200px) {
+      .today-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .doc-square-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 13px 10px 11px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.03);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      min-height: 148px;
+    }
+    .doc-square-card:hover {
+      transform: translateY(-2px);
+      border-color: #3b82f6;
+      box-shadow: 0 8px 16px -3px rgba(37, 99, 235, 0.12);
+    }
+    .doc-avatar-wrap {
+      position: relative;
+      margin-bottom: 6px;
+    }
+    .doc-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      transition: all 0.2s ease;
+    }
+    .doc-square-card:hover .doc-avatar {
+      border-color: #3b82f6;
+      transform: scale(1.05);
+    }
+    .doc-avatar-dot {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 3px rgba(16, 185, 129, 0.6);
+    }
+    .doc-card-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+    .doc-card-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .doc-status-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .doc-status-badge.night {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    /* ====================================================
+       퀵 메뉴 섹션 (상단 긴 컬러 헤더 박스 + 5개 카드)
+       ==================================================== */
+    .quick-menu-section {
+      margin-top: 14px;
+      margin-bottom: 32px;
+    }
+    .quick-menu-banner {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 11px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.2);
+    }
+    .quick-menu-banner-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #38bdf8;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quick-menu-banner-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+    }
+    .quick-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 1200px) {
+      .quick-menu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .quick-menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 480px) {
+      .quick-menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .quick-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 12px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.03);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+      min-height: 148px;
+    }
+    .quick-card:hover {
+      transform: translateY(-2px);
+      border-color: #3b82f6;
+      box-shadow: 0 8px 16px -3px rgba(37, 99, 235, 0.12);
+    }
+    .quick-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      margin-bottom: 10px;
+      transition: all 0.2s ease;
+    }
+    .quick-card:hover .quick-card-icon {
+      transform: scale(1.08);
+    }
+    .quick-card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      margin-bottom: 0;
+      word-break: keep-all;
+    }
+    .quick-card-desc {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      line-height: 1.2;
+    }
+
+    /* ====================================================
+       의료진 공지사항 섹션 (오늘의 의료진 카드와 1:1 완벽 정렬)
+       ==================================================== */
+    .notices-section {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 14px;
+      margin-top: 6px;
+      margin-bottom: 28px;
+      align-items: stretch;
+    }
+    @media (max-width: 980px) {
+      .notices-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 좌측: 의료진 공지사항 타이틀 카드 (250px) */
+    .notice-title-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px 20px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.03);
+      position: relative;
+    }
+    .notice-title-card .title-group {
+      padding-top: 6px;
+    }
+    .notice-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      width: fit-content;
+      margin-bottom: 6px;
+    }
+    .notice-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2563eb;
+    }
+    .notice-main-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 3px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .notice-sub-desc {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+    .notice-count-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .notice-count-wrap .count {
+      font-size: 26px;
+      font-weight: 900;
+      color: #2563eb;
+      line-height: 1;
+    }
+    .notice-count-wrap .unit {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .notice-add-btn {
+      width: 100%;
+      background: #2563eb;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+    .notice-add-btn:hover {
+      background: #1d4ed8;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+      transform: translateY(-1px);
+    }
+
+    /* 우측: 공지 목록 영역 (원장 4명 카드 합친 폭 1fr과 일치) */
+    .notice-content-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 18px;
+      box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .notice-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      margin-bottom: 8px;
+    }
+    .bar-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sync-status {
+      font-size: 11px;
+      color: #059669;
+      font-weight: 700;
+      background: #ecfdf5;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #a7f3d0;
+    }
+    .bar-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .bar-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+
+    /* 공지사항 5개 리스트 */
+    .notice-list-container {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 90px;
+      justify-content: center;
+    }
+    .notice-item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #f1f5f9;
+      transition: all 0.15s ease;
+    }
+    .notice-item-row:hover {
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+    }
+    .notice-badge-new {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: #fef08a;
+      color: #854d0e;
+      border: 1px solid #facc15;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+      animation: blinkNew 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes blinkNew {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.5;
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+    .notice-item-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .notice-item-badge.imp {
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fca5a5;
+    }
+    .notice-item-badge.norm {
+      background: #e2e8f0;
+      color: #475569;
+    }
+    .notice-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .notice-item-meta {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 500;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .notice-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .notice-action-icon {
+      border: none;
+      background: transparent;
+      padding: 2px 5px;
+      font-size: 12px;
+      cursor: pointer;
+      color: #64748b;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+    .notice-action-icon:hover {
+      color: #2563eb;
+      background: #e2e8f0;
+    }
+    .order-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+      line-height: 1.2;
+      transition: all 0.15s ease;
+    }
+    .order-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: #3b82f6;
+      color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+    .order-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .notice-action-icon.del:hover {
+      color: #dc2626;
+      background: #fee2e2;
+    }
+
+    .notice-empty-state {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12.5px;
+      padding: 20px 0;
+    }
+
+    /* 공지사항 모달 스타일 */
+    .notice-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .notice-modal-overlay.active {
+      display: grid;
+    }
+    .notice-modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+    .notice-modal-header {
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .notice-modal-header h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .notice-modal-close {
+      border: none;
+      background: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: #64748b;
+      padding: 4px;
+      border-radius: 6px;
+    }
+    .notice-modal-close:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .notice-modal-body {
+      padding: 20px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    .modal-form-group {
+      margin-bottom: 14px;
+    }
+    .modal-form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .modal-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #0f172a;
+      box-sizing: border-box;
+    }
+    .modal-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    .modal-checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #334155;
+      cursor: pointer;
+    }
+    .modal-checkbox-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: #2563eb;
+    }
+    .modal-btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .modal-btn {
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+    }
+    .modal-btn.primary {
+      background: #2563eb;
+      color: #fff;
+    }
+    .modal-btn.primary:hover {
+      background: #1d4ed8;
+    }
+    .modal-btn.secondary {
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .modal-btn.secondary:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- 1. 좌측 통합 사이드바 (전체 시스템의 유일한 메뉴) -->
+  <aside class="sidebar">
+    <div class="brand" onclick="navigate('dashboard', 'home')" title="홈 대시보드로 이동">
+      <div class="brand-icon">
+        <img src="assets/logo.png" alt="목포 부부한의원 로고" onerror="this.onerror=null; this.src='assets/favicon.png';" />
+      </div>
+      <div class="brand-text">
+        <h1>목포 부부한의원</h1>
+        <p>의료진 통합 포털</p>
+      </div>
+    </div>
+
+    <nav class="nav-container">
+      <!-- 최상단: 종합 대시보드 (홈) -->
+      <button class="nav-home-btn active" id="nav-btn-dashboard" data-app="dashboard" data-tab="home" onclick="navigate('dashboard', 'home')">
+        <span class="home-icon">🏠</span>
+        <span>종합 대시보드</span>
+        <span class="home-badge">HOME</span>
+      </button>
+
+      <!-- 그룹 0: 진료 보조 시스템 -->
+      <div class="menu-group">
+        <div class="group-header" id="header-tools" onclick="toggleGroup('tools')">
+          <div class="header-left">
+            <span class="icon">🩺</span>
+            <span>진료 보조 시스템</span>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="sub-menu" id="submenu-tools">
+          <button class="nav-item" data-app="taChart" data-tab="main" onclick="navigate('taChart', 'main')">
+            <span class="bullet"></span>
+            <span>자보 차트 생성기</span>
+          </button>
+          <button class="nav-item" data-app="txDashboard" data-tab="main" onclick="navigate('txDashboard', 'main')">
+            <span class="bullet"></span>
+            <span>실시간 치료 현황판</span>
+          </button>
+          <button class="nav-item" data-app="leanTemplate" data-tab="main" onclick="navigate('leanTemplate', 'main')">
+            <span class="bullet"></span>
+            <span>린다이어트 밀착관리 템플릿</span>
+          </button>
+          <button class="nav-item" data-app="drugChecker" data-tab="main" onclick="navigate('drugChecker', 'main')">
+            <span class="bullet"></span>
+            <span>린다이어트 양약 판독기</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 그룹 0.5: 진료 보조 (외부 링크) -->
+      <div class="menu-group">
+        <div class="group-header" id="header-external" onclick="toggleGroup('external')">
+          <div class="header-left">
+            <span class="icon">🔗</span>
+            <span>진료 보조 (외부 링크)</span>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="sub-menu" id="submenu-external">
+          <button class="nav-item" onclick="window.open('https://app.notion.com/p/32909a2be1f98016a8f4dbbcac64664b', '_blank')" title="새 탭에서 열기">
+            <span class="bullet"></span>
+            <span>비급여 교육자료</span>
+            <span class="external-icon">↗</span>
+          </button>
+          <button class="nav-item" onclick="window.open('https://docs.google.com/spreadsheets/d/1u6m_gtMJFcWQY3rhJ0d0Dm4yxeC5UufPM9lFc2mbMag/edit?gid=787812646#gid=787812646', '_blank')" title="새 탭에서 열기">
+            <span class="bullet"></span>
+            <span>강의리스트 (통합)</span>
+            <span class="external-icon">↗</span>
+          </button>
+          <button class="nav-item" onclick="window.open('https://app.notion.com/p/DB-35209a2be1f980aaa3b2ddbd2e91f3aa', '_blank')" title="새 탭에서 열기">
+            <span class="bullet"></span>
+            <span>한약 문진표 DB</span>
+            <span class="external-icon">↗</span>
+          </button>
+          <button class="nav-item" onclick="window.open('https://app.notion.com/p/35f09a2be1f9807db908c44d146deabf', '_blank')" title="새 탭에서 열기">
+            <span class="bullet"></span>
+            <span>초진 만족도 조사</span>
+            <span class="external-icon">↗</span>
+          </button>
+          <button class="nav-item" onclick="window.open('https://chart.leandiet.co.kr/', '_blank')" title="새 탭에서 열기">
+            <span class="bullet"></span>
+            <span>린다이어트 차트</span>
+            <span class="external-icon">↗</span>
+          </button>
+          <button class="nav-item" onclick="window.open('https://business.kakao.com/dashboard', '_blank')" title="새 탭에서 열기">
+            <span class="bullet"></span>
+            <span>카카오 채널톡</span>
+            <span class="external-icon">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 그룹 1: 스케쥴 / 근태 관리 -->
+      <div class="menu-group">
+        <div class="group-header" id="header-schedules" onclick="toggleGroup('schedules')">
+          <div class="header-left">
+            <span class="icon">📅</span>
+            <span>스케쥴 / 근태 관리</span>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="sub-menu" id="submenu-schedules">
+          <button class="nav-item" data-app="schedules" data-tab="schedule" onclick="navigate('schedules', 'schedule')">
+            <span class="bullet"></span>
+            <span>월간 진료 스케쥴</span>
+          </button>
+          <button class="nav-item" data-app="schedules" data-tab="ledger" onclick="navigate('schedules', 'ledger')">
+            <span class="bullet"></span>
+            <span>근태 관리</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 그룹 2: 인센티브 관리 -->
+      <div class="menu-group">
+        <div class="group-header" id="header-incentive" onclick="toggleGroup('incentive')">
+          <div class="header-left">
+            <span class="icon">💰</span>
+            <span>인센티브 관리</span>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+
+        <div class="sub-menu" id="submenu-incentive">
+          <button class="nav-item" data-app="incentive" data-tab="input" onclick="navigate('incentive', 'input')">
+            <span class="bullet"></span>
+            <span>일일 약침 매출 입력</span>
+          </button>
+          <button class="nav-item" data-app="incentive" data-tab="records" onclick="navigate('incentive', 'records')">
+            <span class="bullet"></span>
+            <span>월별 내역 개인 확인</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 그룹 3: 관리자 설정 (기본값: 닫힘) -->
+      <div class="menu-group">
+        <div class="group-header collapsed" id="header-admin" onclick="toggleGroup('admin')">
+          <div class="header-left">
+            <span class="icon">⚙️</span>
+            <span>관리자 설정</span>
+          </div>
+          <span class="chevron">▼</span>
+        </div>
+
+        <div class="sub-menu collapsed" id="submenu-admin">
+          <button class="nav-item" data-app="schedules" data-tab="settings" onclick="navigate('schedules', 'settings')">
+            <span class="bullet"></span>
+            <span>스케쥴/근태 관리 설정</span>
+          </button>
+          <button class="nav-item" data-app="incentive" data-tab="linda" onclick="navigate('incentive', 'linda')">
+            <span class="bullet"></span>
+            <span>린다/수 매출 관리자 입력</span>
+          </button>
+          <button class="nav-item" data-app="incentive" data-tab="adminRecords" onclick="navigate('incentive', 'adminRecords')">
+            <span class="bullet"></span>
+            <span>인센티브 월별 내역 확인</span>
+          </button>
+          <button class="nav-item" data-app="incentive" data-tab="summary" onclick="navigate('incentive', 'summary')">
+            <span class="bullet"></span>
+            <span>급여관리자 인센티브 확인</span>
+          </button>
+          <button class="nav-item" data-app="incentive" data-tab="settings" onclick="navigate('incentive', 'settings')">
+            <span class="bullet"></span>
+            <span>인센티브 관리자 설정</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span>시스템 정상 가동</span>
+      </div>
+      <span>v1.0</span>
+    </div>
+  </aside>
+
+  <!-- 2. 우측 메인 작업 영역 -->
+  <main class="main-viewport">
+    <div class="iframe-wrapper">
+      
+      <!-- ==============================================
+           [NEW] 첫 화면 종합 대시보드 (Native View)
+           ============================================== -->
+      <section id="viewDashboard" class="dashboard-view active">
+        <!-- 상단 헤더 배너 -->
+        <header class="dash-header">
+          <div class="dash-header-left">
+            <h2>목포 부부한의원 의료진 통합 포털</h2>
+            <p>원내 모든 진료 지원 도구 및 행정 시스템을 원클릭으로 통합 운영합니다.</p>
+          </div>
+          <div class="dash-header-right">
+            <div class="dash-clock-box">
+              <div class="date" id="dashDate">오늘 일자 확인 중...</div>
+              <div class="time" id="dashClock">--:--:--</div>
+              <div class="status">
+                <span class="status-dot"></span>
+                <span>정상 진료 중</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- [오늘의 의료진 섹션] 좌측 안내 카드 + 우측 4개 정사각형 의사 카드 -->
+        <section class="today-doctors-section">
+          <!-- 좌측: 오늘의 의료진 안내 카드 (한 줄 타이틀) -->
+          <div class="today-summary-card">
+            <div class="title-group">
+              <h3 class="summary-title">🧑‍⚕️ 오늘의 의료진</h3>
+              <p class="summary-date" id="todayDocDate">오늘 일자 확인 중...</p>
+              <div class="summary-stat">
+                <span class="count" id="todayDocCount">4</span>
+                <span class="unit">인 진료 중</span>
+              </div>
+            </div>
+            <div class="summary-foot">
+              <button class="summary-link-btn" onclick="navigate('schedules', 'schedule')">
+                <span>월간 진료 스케쥴 보기</span>
+                <span>➜</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 우측: 오늘 진료하는 의료진 4개 정사각형 카드 (최보빈 > 김준현 > 김영윤 > 안태윤 순서) -->
+          <div class="today-cards-grid" id="todayDoctorsContainer">
+            <!-- 1. 최보빈 대표원장 -->
+            <div class="doc-square-card" onclick="navigate('schedules', 'schedule')" title="월간 스케쥴 보기">
+              <div class="doc-avatar-wrap">
+                <img
+                  src="assets/doctors/choi.png"
+                  onerror="this.src='https://junesight.github.io/booboo-schedules/assets/doctors/choi.png'; this.onerror=null;"
+                  class="doc-avatar"
+                  alt="최보빈 원장"
+                />
+                <span class="doc-avatar-dot"></span>
+              </div>
+              <div class="doc-card-name">최보빈 원장</div>
+              <div class="doc-card-sub">대표원장</div>
+              <span class="doc-status-badge">16:00 퇴근 🕒</span>
+            </div>
+
+            <!-- 2. 김준현 총괄진료원장 -->
+            <div class="doc-square-card" onclick="navigate('schedules', 'schedule')" title="월간 스케쥴 보기">
+              <div class="doc-avatar-wrap">
+                <img
+                  src="assets/doctors/kim-jun.png"
+                  onerror="this.src='https://junesight.github.io/booboo-schedules/assets/doctors/kim-jun.png'; this.onerror=null;"
+                  class="doc-avatar"
+                  alt="김준현 원장"
+                />
+                <span class="doc-avatar-dot"></span>
+              </div>
+              <div class="doc-card-name">김준현 원장</div>
+              <div class="doc-card-sub">총괄진료원장</div>
+              <span class="doc-status-badge night">20:00 야간진료 🌙</span>
+            </div>
+
+            <!-- 3. 김영윤 진료원장 -->
+            <div class="doc-square-card" onclick="navigate('schedules', 'schedule')" title="월간 스케쥴 보기">
+              <div class="doc-avatar-wrap">
+                <img
+                  src="assets/doctors/kim-young.png"
+                  onerror="this.src='https://junesight.github.io/booboo-schedules/assets/doctors/kim-young.png'; this.onerror=null;"
+                  class="doc-avatar"
+                  alt="김영윤 원장"
+                />
+                <span class="doc-avatar-dot"></span>
+              </div>
+              <div class="doc-card-name">김영윤 원장</div>
+              <div class="doc-card-sub">진료원장</div>
+              <span class="doc-status-badge">19:00 퇴근 🕒</span>
+            </div>
+
+            <!-- 4. 안태윤 진료원장 -->
+            <div class="doc-square-card" onclick="navigate('schedules', 'schedule')" title="월간 스케쥴 보기">
+              <div class="doc-avatar-wrap">
+                <img
+                  src="assets/doctors/ahn.png"
+                  onerror="this.src='https://junesight.github.io/booboo-schedules/assets/doctors/ahn.png'; this.onerror=null;"
+                  class="doc-avatar"
+                  alt="안태윤 원장"
+                />
+                <span class="doc-avatar-dot"></span>
+              </div>
+              <div class="doc-card-name">안태윤 원장</div>
+              <div class="doc-card-sub">진료원장</div>
+              <span class="doc-status-badge">19:00 퇴근 🕒</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- [의료진 공지사항 섹션] 좌측 안내카드(250px) + 우측 공지 목록(원장 4명 카드 폭과 1:1 완벽 일치) -->
+        <section class="notices-section">
+          <!-- 좌측: 의료진 공지사항 안내 카드 (250px) -->
+          <div class="notice-title-card">
+            <div class="title-group">
+              <h3 class="notice-main-title">📢 의료진 공지사항</h3>
+              <p class="notice-sub-desc">주요 원내 전달 및 공유사항</p>
+            </div>
+            <button class="notice-add-btn" onclick="openNoticeModal()">
+              <span>공지 추가 및 수정</span>
+            </button>
+          </div>
+
+          <!-- 우측: 공지 목록 (원장 4인 카드 합친 폭과 완벽 일치) -->
+          <div class="notice-content-card">
+            <div class="notice-list-container" id="noticeListContainer">
+              <div class="notice-empty-state">공지사항을 불러오는 중입니다...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- [퀵 메뉴 섹션] 상단 긴 컬러 QUICK MENU 박스 + 5개 퀵 바로가기 카드 -->
+        <section class="quick-menu-section">
+          <!-- 상단 좌우로 긴 컬러 QUICK MENU 박스 -->
+          <div class="quick-menu-banner">
+            <span class="quick-menu-banner-dot"></span>
+            <span class="quick-menu-banner-title">QUICK MENU</span>
+            <span class="quick-menu-banner-dot"></span>
+          </div>
+
+          <div class="quick-menu-grid">
+            
+            <!-- 1. 일일 약침 매출 입력 -->
+            <div class="quick-card" onclick="navigate('incentive', 'input')" title="일일 약침 매출 입력 바로가기">
+              <div class="quick-card-icon" style="background: #fef3c7; color: #92400e;">
+                <span>💰</span>
+              </div>
+              <div class="quick-card-title">일일 약침 매출 입력</div>
+            </div>
+
+            <!-- 2. 월간 진료 스케쥴 -->
+            <div class="quick-card" onclick="navigate('schedules', 'schedule')" title="월간 진료 스케쥴 바로가기">
+              <div class="quick-card-icon" style="background: #eff6ff; color: #1d4ed8;">
+                <span>📅</span>
+              </div>
+              <div class="quick-card-title">월간 진료 스케쥴</div>
+            </div>
+
+            <!-- 3. 자보 차트 생성기 -->
+            <div class="quick-card" onclick="navigate('taChart', 'main')" title="자보 차트 생성기 바로가기">
+              <div class="quick-card-icon" style="background: #f0fdf4; color: #166534;">
+                <span>📋</span>
+              </div>
+              <div class="quick-card-title">자보 차트 생성기</div>
+            </div>
+
+            <!-- 4. 한약 문진표 DB (Notion 외부 링크) -->
+            <div class="quick-card" onclick="window.open('https://app.notion.com/p/DB-35209a2be1f980aaa3b2ddbd2e91f3aa', '_blank')" title="한약 문진표 DB 바로가기 (새 창)">
+              <div class="quick-card-icon" style="background: #faf5ff; color: #6b21a8;">
+                <span>📝</span>
+              </div>
+              <div class="quick-card-title">한약 문진표 DB ↗</div>
+            </div>
+
+            <!-- 5. 린다이어트 양약 판독기 -->
+            <div class="quick-card" onclick="navigate('drugChecker', 'main')" title="린다이어트 양약 판독기 바로가기">
+              <div class="quick-card-icon" style="background: #fef2f2; color: #991b1b;">
+                <span>💊</span>
+              </div>
+              <div class="quick-card-title">린다이어트 양약 판독기</div>
+            </div>
+
+          </div>
+        </section>
+      </section>
+
+      <!-- 스케쥴 앱 -->
+      <iframe
+        id="frameSchedules"
+        class="app-frame"
+        src="https://junesight.github.io/booboo-schedules/#schedule"
+        title="스케쥴 및 근태관리"
+      ></iframe>
+
+      <!-- 인센티브 앱 -->
+      <iframe
+        id="frameIncentive"
+        class="app-frame"
+        src="https://junesight.github.io/doctor-incentive/#input"
+        title="인센티브 관리"
+      ></iframe>
+
+      <!-- 자보 차트 생성기 -->
+      <iframe
+        id="frameTaChart"
+        class="app-frame"
+        src="https://junesight.github.io/ta-chart-maker/"
+        title="자보 차트 생성기"
+      ></iframe>
+
+      <!-- 실시간 치료 현황판 -->
+      <iframe
+        id="frameTxDashboard"
+        class="app-frame"
+        src="https://junesight.github.io/booboo-tx-dashboard/"
+        title="실시간 치료 현황판"
+      ></iframe>
+
+      <!-- 린다이어트 밀착관리 템플릿 -->
+      <iframe
+        id="frameLeanTemplate"
+        class="app-frame"
+        src="https://junesight.github.io/lean-template/"
+        title="린다이어트 밀착관리 템플릿"
+      ></iframe>
+
+      <!-- 린다이어트 양약 판독기 -->
+      <iframe
+        id="frameDrugChecker"
+        class="app-frame"
+        src="https://leandiet-drug-checker.vercel.app/"
+        title="린다이어트 양약 판독기"
+      ></iframe>
+    </div>
+  </main>
+
+  <!-- 3. 네비게이션 및 대시보드 인터랙션 스크립트 -->
+  <script>
+    // 초기 로딩: 종합 대시보드(home) 기본 활성화
+    let currentApp = 'dashboard';
+    let currentTab = 'home';
+
+    const viewDashboard = document.getElementById('viewDashboard');
+    const navBtnDashboard = document.getElementById('nav-btn-dashboard');
+
+    const frames = {
+      schedules: document.getElementById('frameSchedules'),
+      incentive: document.getElementById('frameIncentive'),
+      taChart: document.getElementById('frameTaChart'),
+      txDashboard: document.getElementById('frameTxDashboard'),
+      leanTemplate: document.getElementById('frameLeanTemplate'),
+      drugChecker: document.getElementById('frameDrugChecker')
+    };
+
+    const groupMap = {
+      schedules: 'schedules',
+      incentive: 'incentive',
+      taChart: 'tools',
+      txDashboard: 'tools',
+      leanTemplate: 'tools',
+      drugChecker: 'tools'
+    };
+
+    function toggleGroup(groupId) {
+      const subMenu = document.getElementById('submenu-' + groupId);
+      const header = document.getElementById('header-' + groupId);
+      if (!subMenu || !header) return;
+      const isCollapsed = subMenu.classList.toggle('collapsed');
+      header.classList.toggle('collapsed', isCollapsed);
+    }
+
+    // URL 해시 파싱 헬퍼
+    function parseHash() {
+      const hash = window.location.hash.replace(/^#/, '').trim();
+      if (!hash || hash === 'dashboard') {
+        return { app: 'dashboard', tab: 'home' };
+      }
+      const parts = hash.split('/');
+      const app = parts[0];
+      const tab = parts[1] || (app === 'schedules' ? 'schedule' : app === 'incentive' ? 'input' : 'main');
+      return { app, tab };
+    }
+
+    function navigate(app, tab, updateHistory = true) {
+      currentApp = app;
+      currentTab = tab;
+
+      // 1. 브라우저 뒤로가기/앞으로가기 지원 (History API 및 URL 해시 동기화)
+      if (updateHistory) {
+        const hash = '#' + app + (tab && tab !== 'main' && tab !== 'home' ? '/' + tab : '');
+        if (window.location.hash !== hash) {
+          history.pushState({ app: app, tab: tab }, '', hash);
+        }
+      }
+
+      // 2. 대시보드(HOME) 전환 처리
+      if (app === 'dashboard') {
+        if (navBtnDashboard) navBtnDashboard.classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+        
+        // 모든 iframe 숨기고 대시보드 표시
+        Object.keys(frames).forEach(key => frames[key].classList.remove('active'));
+        if (viewDashboard) viewDashboard.classList.add('active');
+        return;
+      }
+
+      // 3. 다른 앱으로 이동 시 대시보드 비활성화
+      if (navBtnDashboard) navBtnDashboard.classList.remove('active');
+      if (viewDashboard) viewDashboard.classList.remove('active');
+
+      // 4. 대상 메뉴 그룹 열기
+      const groupId = groupMap[app] || app;
+      const activeSubMenu = document.getElementById('submenu-' + groupId);
+      const activeHeader = document.getElementById('header-' + groupId);
+      if (activeSubMenu && activeHeader) {
+        activeSubMenu.classList.remove('collapsed');
+        activeHeader.classList.remove('collapsed');
+      }
+
+      // 5. 사이드바 활성 스타일 부여 및 상위 메뉴 그룹 자동 열기
+      document.querySelectorAll('.nav-item').forEach(el => {
+        if (el.dataset.app === app && el.dataset.tab === tab) {
+          el.classList.add('active');
+          const parentSub = el.closest('.sub-menu');
+          if (parentSub) {
+            parentSub.classList.remove('collapsed');
+            const parentGroup = parentSub.closest('.menu-group');
+            if (parentGroup) {
+              const header = parentGroup.querySelector('.group-header');
+              if (header) header.classList.remove('collapsed');
+            }
+          }
+        } else {
+          el.classList.remove('active');
+        }
+      });
+
+      // 6. 프레임 표시/숨김 전환
+      Object.keys(frames).forEach(key => {
+        if (key === app) {
+          frames[key].classList.add('active');
+        } else {
+          frames[key].classList.remove('active');
+        }
+      });
+
+      // 7. 하위 탭 동기화
+      if (app === 'schedules') {
+        dispatchTabChange(frames.schedules, 'showTab', tab);
+      } else if (app === 'incentive') {
+        dispatchTabChange(frames.incentive, 'setView', tab);
+      }
+    }
+
+    // 브라우저 뒤로가기 / 앞으로가기 이벤트 감지
+    window.addEventListener('popstate', (event) => {
+      if (event.state && event.state.app) {
+        navigate(event.state.app, event.state.tab, false);
+      } else {
+        const route = parseHash();
+        navigate(route.app, route.tab, false);
+      }
+    });
+
+    // 최초 로드 시 초기 히스토리 상태 보존
+    const initialRoute = parseHash();
+    if (initialRoute.app === 'dashboard') {
+      history.replaceState({ app: 'dashboard', tab: 'home' }, '', '#dashboard');
+    } else {
+      history.replaceState(initialRoute, '', '#' + initialRoute.app + (initialRoute.tab ? '/' + initialRoute.tab : ''));
+      navigate(initialRoute.app, initialRoute.tab, false);
+    }
+
+    function dispatchTabChange(iframe, actionName, tabValue) {
+      try {
+        if (iframe.contentWindow) {
+          iframe.contentWindow.postMessage({ action: actionName, [actionName === 'showTab' ? 'tab' : 'view']: tabValue }, '*');
+        }
+      } catch (e) {}
+
+      try {
+        if (iframe.contentWindow && iframe.contentWindow.location) {
+          iframe.contentWindow.location.hash = '#' + tabValue;
+        }
+      } catch (e) {}
+
+      try {
+        if (iframe.contentWindow) {
+          if (actionName === 'showTab' && typeof iframe.contentWindow.showTab === 'function') {
+            iframe.contentWindow.showTab(tabValue);
+          } else if (actionName === 'setView' && typeof iframe.contentWindow.setView === 'function') {
+            iframe.contentWindow.setView(tabValue);
+          }
+        }
+      } catch (e) {}
+    }
+
+        // Supabase 스케쥴 DB에서 오늘 날짜 진료 의료진 실시간 불러오기
+    const SUPABASE_REST_URL = 'https://wfyuxxskwlczoyisdcmy.supabase.co/rest/v1';
+    const SUPABASE_ANON_KEY = 'sb_publishable_yUeE6ynEpbR3Eq-k3Gv1Ew_1DiaJHjz';
+
+    // 원장님 메타데이터 (순서: 최보빈 대표원장 > 김준현 총괄진료원장 > 김영윤 원장 > 박지헌 원장 > 안태윤 원장 > 황두호 원장)
+    const DOCTOR_META = {
+      'choi': { name: '최보빈 원장', role: '대표원장', img: 'assets/doctors/choi.png', order: 1 },
+      'kim-jun': { name: '김준현 원장', role: '총괄진료원장', img: 'assets/doctors/kim-jun.png', order: 2 },
+      'kim-young': { name: '김영윤 원장', role: '진료원장', img: 'assets/doctors/kim-young.png', order: 3 },
+      'park': { name: '박지헌 원장', role: '진료원장', img: 'assets/doctors/park.png', order: 4 },
+      'ahn': { name: '안태윤 원장', role: '진료원장', img: 'assets/doctors/ahn.png', order: 5 },
+      'hwang': { name: '황두호 원장', role: '진료원장', img: 'assets/doctors/hwang.png', order: 6 }
+    };
+
+    // 20:00만 '야간진료', 그 외(19:00, 16:00, 14:00, 12:00 등)는 전부 '퇴근'으로 표기
+    function formatShiftStatus(status) {
+      const s = String(status).trim();
+      if (s === '8') return { label: '20:00 야간진료 🌙', isNight: true };
+      if (s === '7') return { label: '19:00 퇴근 🕒', isNight: false };
+      if (s === '4') return { label: '16:00 퇴근 🕒', isNight: false };
+      if (s === '2') return { label: '14:00 퇴근 🕒', isNight: false };
+      if (s === '12') return { label: '12:00 퇴근 🕒', isNight: false };
+      if (s === '진료' || s === '__work__') return { label: '진료 (퇴근) 🕒', isNight: false };
+      return { label: s + '시 퇴근 🕒', isNight: false };
+    }
+
+    function isDoctorWorking(status) {
+      if (!status) return false;
+      const s = String(status).trim();
+      if (s === '휴무' || s === '연차' || s === '연차사용' || s === 'OFF') return false;
+      return ['12', '8', '7', '6', '5', '4', '2', '진료', '__work__'].includes(s) || !isNaN(Number(s));
+    }
+
+    async function loadTodayWorkingDoctors() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const todayStr = `${y}-${m}-${d}`;
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const dayLabel = days[now.getDay()];
+
+      const dateEl = document.getElementById('todayDocDate');
+      if (dateEl) {
+        dateEl.textContent = `${y}년 ${m}월 ${d}일 (${dayLabel})`;
+      }
+
+      try {
+        const response = await fetch(`${SUPABASE_REST_URL}/schedules?date=eq.${todayStr}&select=*`, {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+
+        if (!response.ok) throw new Error('Network error: ' + response.status);
+        const scheduleList = await response.json();
+
+        if (Array.isArray(scheduleList) && scheduleList.length > 0) {
+          const working = scheduleList
+            .filter(item => isDoctorWorking(item.status))
+            .map(item => {
+              const meta = DOCTOR_META[item.doctor_id] || {
+                name: item.doctor_id,
+                role: '진료원장',
+                img: `assets/doctors/${item.doctor_id}.png`,
+                order: 99
+              };
+              const shiftInfo = formatShiftStatus(item.status);
+              return {
+                id: item.doctor_id,
+                ...meta,
+                status: item.status,
+                shiftLabel: shiftInfo.label,
+                isNight: shiftInfo.isNight
+              };
+            })
+            .sort((a, b) => a.order - b.order);
+
+          const countEl = document.getElementById('todayDocCount');
+          if (countEl) countEl.textContent = working.length;
+
+          const container = document.getElementById('todayDoctorsContainer');
+          if (container && working.length > 0) {
+            container.innerHTML = working.map(doc => `
+              <div class="doc-square-card" onclick="navigate('schedules', 'schedule')" title="${doc.name} 상세 스케쥴 보기">
+                <div class="doc-avatar-wrap">
+                  <img
+                    src="${doc.img}"
+                    onerror="this.src='https://junesight.github.io/booboo-schedules/${doc.img}'; this.onerror=null;"
+                    class="doc-avatar"
+                    alt="${doc.name}"
+                  />
+                  <span class="doc-avatar-dot"></span>
+                </div>
+                <div class="doc-card-name">${doc.name}</div>
+                <div class="doc-card-sub">${doc.role}</div>
+                <span class="doc-status-badge ${doc.isNight ? 'night' : ''}">${doc.shiftLabel}</span>
+              </div>
+            `).join('');
+          }
+        }
+      } catch (err) {
+        console.warn('오늘 진료 의료진 동적 로드 중 알림 (기본 프리셋 유지):', err);
+      }
+    }
+
+    // 초기 호출
+    loadTodayWorkingDoctors();
+
+    // ====================================================
+    // 의료진 공지사항 (Supabase 연동 + 최대 5개 동기화)
+    // ====================================================
+    let currentNotices = [];
+
+    // 공지사항 정렬 헬퍼 (1순위: 필독(important) 최우선, 2순위: 최신 등록일자/ID 내림차순)
+    function sortNotices(notices) {
+      return [...notices].sort((a, b) => {
+        // 1. 필독 우선
+        if (a.important && !b.important) return -1;
+        if (!a.important && b.important) return 1;
+
+        // 2. 최신 날짜 우선
+        const dateA = a.date || '';
+        const dateB = b.date || '';
+        if (dateA !== dateB) {
+          return dateB.localeCompare(dateA);
+        }
+
+        // 3. 날짜 동일 시 ID(타임스탬프) 기준 최신순
+        const idA = String(a.id || '');
+        const idB = String(b.id || '');
+        return idB.localeCompare(idA);
+      });
+    }
+
+    async function autoSortNotices() {
+      currentNotices = sortNotices(currentNotices);
+      await saveNoticesToSupabase();
+      renderModalNoticeList();
+    }
+
+    async function loadNoticesFromSupabase() {
+      const syncEl = document.getElementById('noticeSyncStatus');
+      try {
+        const response = await fetch(`${SUPABASE_REST_URL}/settings?key=eq.doctorNotices&select=*`, {
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+          }
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data) && data.length > 0 && data[0].value) {
+            const parsed = JSON.parse(data[0].value);
+            currentNotices = Array.isArray(parsed) ? parsed : [];
+            localStorage.setItem('booboo_doctor_notices', JSON.stringify(currentNotices));
+            if (syncEl) syncEl.textContent = '☁️ Supabase 연동 완료';
+            renderNoticesUI();
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Supabase 공지 로드 실패, 로컬 캐시 확인:', e);
+      }
+
+      // 로컬 스토리지 캐시 폴백
+      const cached = localStorage.getItem('booboo_doctor_notices');
+      if (cached) {
+        try {
+          currentNotices = JSON.parse(cached);
+        } catch (e) {
+          currentNotices = [];
+        }
+      } else {
+        // 기본 초기 공지 예시
+        currentNotices = [
+          { id: 'n1', title: '당일 일일 약침 매출은 진료 종료 즉시 입력해 주시기 바랍니다.', writer: '총괄진료원장', date: '2026-09-14', important: true },
+          { id: 'n2', title: '9월 연휴 원내 진료 및 당직 스케쥴 확인 부탁드립니다.', writer: '대표원장', date: '2026-09-14', important: true },
+          { id: 'n3', title: '린다이어트 밀착관리 피드백 양식 업데이트 완료', writer: '진료실', date: '2026-09-10', important: false }
+        ];
+      }
+      renderNoticesUI();
+    }
+
+    function isRecentNotice(dateStr) {
+      if (!dateStr) return false;
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return false;
+      const noticeDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffTime = today.getTime() - noticeDate.getTime();
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      return diffDays >= 0 && diffDays <= 5;
+    }
+
+    function renderNoticesUI() {
+      const container = document.getElementById('noticeListContainer');
+      const countEl = document.getElementById('noticeCountDisplay');
+      if (countEl) countEl.textContent = currentNotices.length;
+
+      if (!container) return;
+
+      if (currentNotices.length === 0) {
+        container.innerHTML = `
+          <div class="notice-empty-state">
+            등록된 의료진 공지사항이 없습니다. <strong>[+ 새 공지 등록]</strong> 버튼을 눌러 공지를 추가해 보세요.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = currentNotices.map((n, idx) => {
+        const isNew = isRecentNotice(n.date);
+        return `
+        <div class="notice-item-row" onclick="startEditNotice('${n.id}')" style="cursor: pointer;" title="클릭 시 공지 수정/관리">
+          ${isNew ? '<span class="notice-badge-new">NEW</span>' : ''}
+          <span class="notice-item-badge ${n.important ? 'imp' : 'norm'}">
+            ${n.important ? '📌 필독' : '공지'}
+          </span>
+          <span class="notice-item-title" title="${n.title}">${n.title}</span>
+          <span class="notice-item-meta">
+            <span>${n.writer || '의료진'}</span>
+            <span>•</span>
+            <span>${n.date || ''}</span>
+          </span>
+        </div>
+      `;
+      }).join('');
+    }
+
+    async function saveNoticesToSupabase() {
+      const syncEl = document.getElementById('noticeSyncStatus');
+      if (syncEl) syncEl.textContent = '⏳ 저장 중...';
+
+      // 5개 제한
+      currentNotices = currentNotices.slice(0, 5);
+      localStorage.setItem('booboo_doctor_notices', JSON.stringify(currentNotices));
+      renderNoticesUI();
+
+      try {
+        const payload = {
+          key: 'doctorNotices',
+          value: JSON.stringify(currentNotices),
+          updated_at: new Date().toISOString()
+        };
+
+        const res = await fetch(`${SUPABASE_REST_URL}/settings`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          if (syncEl) syncEl.textContent = '☁️ Supabase 저장 완료 ✓';
+          setTimeout(() => {
+            if (syncEl) syncEl.textContent = '☁️ Supabase 실시간 연동';
+          }, 3000);
+        } else {
+          throw new Error('Status ' + res.status);
+        }
+      } catch (err) {
+        console.error('공지 저장 에러:', err);
+        if (syncEl) syncEl.textContent = '⚠️ 로컬에만 저장됨';
+      }
+    }
+
+    function openNoticeModal() {
+      document.getElementById('editNoticeId').value = '';
+      document.getElementById('noticeTitleInput').value = '';
+      document.getElementById('noticeImportantInput').checked = false;
+      document.getElementById('modalTitle').textContent = '의료진 공지사항 관리 (최대 5건)';
+      document.getElementById('saveNoticeBtn').textContent = '공지 추가하기';
+
+      renderModalNoticeList();
+      document.getElementById('noticeModal').classList.add('active');
+    }
+
+    function closeNoticeModal() {
+      document.getElementById('noticeModal').classList.remove('active');
+    }
+
+    function renderModalNoticeList() {
+      const listEl = document.getElementById('modalNoticeList');
+      if (!listEl) return;
+
+      if (currentNotices.length === 0) {
+        listEl.innerHTML = '<div style="font-size: 12px; color: #94a3b8; padding: 6px 0;">등록된 공지가 없습니다.</div>';
+        return;
+      }
+
+      listEl.innerHTML = currentNotices.map((n, idx) => `
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; background: #f8fafc; border-radius: 8px; font-size: 12.5px; border: 1px solid #e2e8f0;">
+          <div style="display: flex; align-items: center; gap: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 360px;">
+            <span style="font-weight: 800; color: ${n.important ? '#dc2626' : '#64748b'}; font-size: 11px; background: ${n.important ? '#fee2e2' : '#e2e8f0'}; padding: 2px 5px; border-radius: 4px;">
+              ${n.important ? '필독' : '공지'}
+            </span>
+            <span style="font-weight: 700; color: #0f172a;">${n.title}</span>
+            <span style="font-size: 11px; color: #64748b;">(${n.writer || ''})</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 4px;">
+            <div style="display: flex; gap: 2px; margin-right: 4px;">
+              <button type="button" class="order-btn" ${idx === 0 ? 'disabled' : ''} onclick="moveNoticeOrder(${idx}, -1)" title="위로 이동">▲</button>
+              <button type="button" class="order-btn" ${idx === currentNotices.length - 1 ? 'disabled' : ''} onclick="moveNoticeOrder(${idx}, 1)" title="아래로 이동">▼</button>
+            </div>
+            <button type="button" style="border:1px solid #cbd5e1;background:#ffffff;border-radius:4px;padding:3px 7px;font-size:11.5px;cursor:pointer;font-weight:600;color:#334155;" onclick="startEditNotice('${n.id}')">수정</button>
+            <button type="button" style="border:1px solid #fca5a5;background:#fee2e2;color:#dc2626;border-radius:4px;padding:3px 7px;font-size:11.5px;cursor:pointer;font-weight:700;" onclick="deleteNotice('${n.id}')">삭제</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function moveNoticeOrder(index, direction) {
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= currentNotices.length) return;
+
+      // 순서 맞바꾸기 (Swap)
+      const temp = currentNotices[index];
+      currentNotices[index] = currentNotices[targetIndex];
+      currentNotices[targetIndex] = temp;
+
+      await saveNoticesToSupabase();
+      renderModalNoticeList();
+    }
+
+    function startEditNotice(id) {
+      const notice = currentNotices.find(item => item.id === id);
+      if (!notice) return;
+
+      document.getElementById('editNoticeId').value = notice.id;
+      document.getElementById('noticeTitleInput').value = notice.title;
+      document.getElementById('noticeWriterInput').value = notice.writer || '최보빈 대표원장';
+      document.getElementById('noticeImportantInput').checked = !!notice.important;
+
+      document.getElementById('modalTitle').textContent = '공지사항 내용 수정';
+      document.getElementById('saveNoticeBtn').textContent = '수정 완료';
+
+      document.getElementById('noticeModal').classList.add('active');
+      document.getElementById('noticeTitleInput').focus();
+    }
+
+    async function handleNoticeSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editNoticeId').value;
+      const title = document.getElementById('noticeTitleInput').value.trim();
+      const writer = document.getElementById('noticeWriterInput').value;
+      const important = document.getElementById('noticeImportantInput').checked;
+
+      if (!title) return;
+
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const dateStr = `${y}-${m}-${d}`;
+
+      if (editId) {
+        // 기존 공지 수정
+        const target = currentNotices.find(item => item.id === editId);
+        if (target) {
+          target.title = title;
+          target.writer = writer;
+          target.important = important;
+          target.date = dateStr;
+        }
+      } else {
+        // 새 공지 추가 (최대 5개 제한 체크)
+        if (currentNotices.length >= 5) {
+          alert('공지사항은 최대 5개까지만 등록할 수 있습니다. 기존 공지를 수정하거나 삭제 후 등록해 주세요.');
+          return;
+        }
+        const newNotice = {
+          id: 'notice_' + Date.now(),
+          title: title,
+          writer: writer,
+          date: dateStr,
+          important: important
+        };
+        // 새 공지는 최상단에 추가
+        currentNotices.unshift(newNotice);
+      }
+
+      await saveNoticesToSupabase();
+      renderModalNoticeList();
+      closeNoticeModal();
+    }
+
+    async function deleteNotice(id) {
+      if (!confirm('이 공지사항을 삭제하시겠습니까?')) return;
+      currentNotices = currentNotices.filter(item => item.id !== id);
+      await saveNoticesToSupabase();
+      renderModalNoticeList();
+    }
+
+    // 초기 공지사항 로드
+    loadNoticesFromSupabase();
+
+
+    // 대시보드 실시간 시계 & 날짜 업데이트
+    function updateClock() {
+      const now = new Date();
+      const days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const dayName = days[now.getDay()];
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+
+      const dateEl = document.getElementById('dashDate');
+      const timeEl = document.getElementById('dashClock');
+      if (dateEl) dateEl.textContent = `${y}년 ${m}월 ${d}일 (${dayName})`;
+      if (timeEl) timeEl.textContent = `${hh}:${mm}:${ss}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // 메모장 로컬 스토리지 연동
+    const memoEl = document.getElementById('dashMemo');
+    const memoSaveStatus = document.getElementById('memoSaveStatus');
+    if (memoEl) {
+      const savedMemo = localStorage.getItem('booboo_dr_portal_memo');
+      if (savedMemo) memoEl.value = savedMemo;
+
+      memoEl.addEventListener('input', () => {
+        localStorage.setItem('booboo_dr_portal_memo', memoEl.value);
+        if (memoSaveStatus) {
+          memoSaveStatus.textContent = '자동 저장 완료 ✓';
+          memoSaveStatus.style.color = '#059669';
+          setTimeout(() => {
+            memoSaveStatus.textContent = '입력 시 브라우저에 자동 저장됩니다';
+            memoSaveStatus.style.color = '#64748b';
+          }, 2000);
+        }
+      });
+    }
+
+    function clearMemo() {
+      if (!memoEl) return;
+      if (confirm('메모 내용을 정말 지우시겠습니까?')) {
+        memoEl.value = '';
+        localStorage.removeItem('booboo_dr_portal_memo');
+        if (memoSaveStatus) memoSaveStatus.textContent = '메모가 초기화되었습니다';
+      }
+    }
+
+    // 체크리스트 로컬 저장 연동
+    const todoIds = ['todo1', 'todo2', 'todo3', 'todo4', 'todo5'];
+    const savedTodos = JSON.parse(localStorage.getItem('booboo_dr_portal_todos') || '{}');
+    todoIds.forEach(id => {
+      const cb = document.getElementById(id);
+      if (cb) {
+        if (savedTodos[id]) cb.checked = true;
+        cb.addEventListener('change', () => {
+          savedTodos[id] = cb.checked;
+          localStorage.setItem('booboo_dr_portal_todos', JSON.stringify(savedTodos));
+        });
+      }
+    });
+
+    // iframe 사전 로드 리스너
+    if (frames.schedules) {
+      frames.schedules.addEventListener('load', () => {
+        if (currentApp === 'schedules') {
+          dispatchTabChange(frames.schedules, 'showTab', currentTab);
+        }
+      });
+    }
+    if (frames.incentive) {
+      frames.incentive.addEventListener('load', () => {
+        if (currentApp === 'incentive') {
+          dispatchTabChange(frames.incentive, 'setView', currentTab);
+        }
+      });
+    }
+  </script>
+
+  <!-- 의료진 공지사항 추가/수정 모달 (최대 5개 관리) -->
+  <div class="notice-modal-overlay" id="noticeModal">
+    <div class="notice-modal-card">
+      <div class="notice-modal-header">
+        <h3 id="modalTitle">의료진 공지사항 관리</h3>
+        <button class="notice-modal-close" onclick="closeNoticeModal()">✕</button>
+      </div>
+      <div class="notice-modal-body">
+        <form id="noticeForm" onsubmit="handleNoticeSubmit(event)">
+          <input type="hidden" id="editNoticeId" value="" />
+          <div class="modal-form-group">
+            <label for="noticeTitleInput">공지 내용 / 제목 (필수)</label>
+            <input
+              type="text"
+              id="noticeTitleInput"
+              class="modal-input"
+              placeholder="공지사항 내용을 입력하세요 (예: 9월 추석 연휴 진료 스케쥴 확인 요망)"
+              required
+              maxlength="100"
+            />
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="modal-form-group">
+              <label for="noticeWriterInput">작성자</label>
+              <select id="noticeWriterInput" class="modal-input">
+                <option value="최보빈 대표원장">최보빈 대표원장</option>
+                <option value="김준현 총괄진료원장">김준현 총괄진료원장</option>
+                <option value="김영윤 원장">김영윤 원장</option>
+                <option value="박지헌 원장">박지헌 원장</option>
+                <option value="안태윤 원장">안태윤 원장</option>
+                <option value="황두호 원장">황두호 원장</option>
+              </select>
+            </div>
+            <div class="modal-form-group">
+              <label>구분</label>
+              <div style="padding-top: 10px;">
+                <label class="modal-checkbox-row">
+                  <input type="checkbox" id="noticeImportantInput" />
+                  <span style="font-weight: 700; color: #dc2626;">📌 필독 공지로 등록</span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="modal-btn-row">
+            <button type="button" class="modal-btn secondary" onclick="closeNoticeModal()">취소</button>
+            <button type="submit" class="modal-btn primary" id="saveNoticeBtn">공지 저장하기</button>
+          </div>
+        </form>
+
+        <div style="margin-top: 22px; padding-top: 16px; border-top: 1px dashed #cbd5e1;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <h4 style="font-size: 13px; font-weight: 800; color: #334155; margin: 0;">
+              현재 등록된 공지 목록 (필독 우선 / 최신순 정렬)
+            </h4>
+            <button type="button" class="order-btn" onclick="autoSortNotices()" title="필독 및 최신순으로 자동 재정렬" style="padding: 3px 8px; font-size: 11px;">
+              ⚡ 필독·최신순 정렬
+            </button>
+          </div>
+          <div id="modalNoticeList" style="display: flex; flex-direction: column; gap: 6px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
