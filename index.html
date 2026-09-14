@@ -1588,7 +1588,7 @@
       <iframe
         id="frameTxDashboard"
         class="app-frame"
-        src="https://junesight.github.io/booboo-tx-dashboard/"
+        src="https://junesight.github.io/booboo-tx-dashboard/?v=2.8.4"
         title="실시간 치료 현황판"
       ></iframe>
 
@@ -1658,6 +1658,16 @@
     }
 
     function navigate(app, tab, updateHistory = true) {
+      // 이미 보고 있는 동일 앱/탭 메뉴를 다시 클릭한 경우: 해당 iframe 새로고침 (최신 배포 버전 즉시 반영)
+      if (app !== 'dashboard' && currentApp === app && currentTab === tab && frames[app]) {
+        try {
+          frames[app].contentWindow.location.reload();
+        } catch (e) {
+          frames[app].src = frames[app].src;
+        }
+        return;
+      }
+
       currentApp = app;
       currentTab = tab;
 
