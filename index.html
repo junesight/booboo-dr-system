@@ -637,17 +637,62 @@
       font-weight: 700;
       padding: 2.5px 8px;
       border-radius: 10px;
-      background: #ecfdf5;
-      color: #059669;
-      border: 1px solid #a7f3d0;
       display: inline-flex;
       align-items: center;
       gap: 3px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s ease;
     }
+    /* 8: 20:00 야간진료 (스케쥴표 다크블랙 & 화이트 텍스트) */
+    .doc-status-badge.shift-8,
     .doc-status-badge.night {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border-color: #bfdbfe;
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+      box-shadow: 0 1px 3px rgba(17, 24, 39, 0.2);
+    }
+    /* 7: 19:00 퇴근 (스케쥴표 그린) */
+    .doc-status-badge.shift-7 {
+      background: #dcfce7;
+      color: #14532d;
+      border-color: #22c55e;
+    }
+    /* 6: 18:00 퇴근 (스케쥴표 앰버/오렌지) */
+    .doc-status-badge.shift-6 {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+    /* 5: 17:00 퇴근 (스케쥴표 레드/핑크) */
+    .doc-status-badge.shift-5 {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #ef4444;
+    }
+    /* 4: 16:00 퇴근 (스케쥴표 레드/핑크) */
+    .doc-status-badge.shift-4 {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #ef4444;
+    }
+    /* 2: 14:00 퇴근 (스케쥴표 블루) */
+    .doc-status-badge.shift-2 {
+      background: #dbeafe;
+      color: #1e3a8a;
+      border-color: #3b82f6;
+    }
+    /* 12: 12:00 퇴근 (스케쥴표 스카이블루) */
+    .doc-status-badge.shift-12 {
+      background: #e0f2fe;
+      color: #075985;
+      border-color: #0284c7;
+    }
+    /* 기본/기타 */
+    .doc-status-badge.shift-default {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
     }
 
     /* ====================================================
@@ -1431,7 +1476,7 @@
               </div>
               <div class="doc-card-name">최보빈 원장</div>
               <div class="doc-card-sub">대표원장</div>
-              <span class="doc-status-badge">16:00 퇴근 🕒</span>
+              <span class="doc-status-badge shift-4">16:00 퇴근 🕒</span>
             </div>
 
             <!-- 2. 김준현 총괄진료원장 -->
@@ -1447,7 +1492,7 @@
               </div>
               <div class="doc-card-name">김준현 원장</div>
               <div class="doc-card-sub">총괄진료원장</div>
-              <span class="doc-status-badge night">20:00 야간진료 🌙</span>
+              <span class="doc-status-badge shift-8">20:00 야간진료 🌙</span>
             </div>
 
             <!-- 3. 김영윤 진료원장 -->
@@ -1463,7 +1508,7 @@
               </div>
               <div class="doc-card-name">김영윤 원장</div>
               <div class="doc-card-sub">진료원장</div>
-              <span class="doc-status-badge">19:00 퇴근 🕒</span>
+              <span class="doc-status-badge shift-7">19:00 퇴근 🕒</span>
             </div>
 
             <!-- 4. 안태윤 진료원장 -->
@@ -1479,7 +1524,7 @@
               </div>
               <div class="doc-card-name">안태윤 원장</div>
               <div class="doc-card-sub">진료원장</div>
-              <span class="doc-status-badge">19:00 퇴근 🕒</span>
+              <span class="doc-status-badge shift-7">19:00 퇴근 🕒</span>
             </div>
           </div>
         </section>
@@ -1795,16 +1840,26 @@
       'hwang': { name: '황두호 원장', role: '진료원장', img: 'assets/doctors/hwang.png', order: 6 }
     };
 
-    // 20:00만 '야간진료', 그 외(19:00, 16:00, 14:00, 12:00 등)는 전부 '퇴근'으로 표기
+    // 24시간제 완전 통일 및 스케쥴&근태관리(booboo-schedules)와 1:1 일치하는 색상/클래스 매핑
     function formatShiftStatus(status) {
       const s = String(status).trim();
-      if (s === '8') return { label: '20:00 야간진료 🌙', isNight: true };
-      if (s === '7') return { label: '19:00 퇴근 🕒', isNight: false };
-      if (s === '4') return { label: '16:00 퇴근 🕒', isNight: false };
-      if (s === '2') return { label: '14:00 퇴근 🕒', isNight: false };
-      if (s === '12') return { label: '12:00 퇴근 🕒', isNight: false };
-      if (s === '진료' || s === '__work__') return { label: '진료 (퇴근) 🕒', isNight: false };
-      return { label: s + '시 퇴근 🕒', isNight: false };
+      if (s === '8') return { label: '20:00 야간진료 🌙', isNight: true, shiftClass: 'shift-8' };
+      if (s === '7') return { label: '19:00 퇴근 🕒', isNight: false, shiftClass: 'shift-7' };
+      if (s === '6') return { label: '18:00 퇴근 🕒', isNight: false, shiftClass: 'shift-6' };
+      if (s === '5') return { label: '17:00 퇴근 🕒', isNight: false, shiftClass: 'shift-5' };
+      if (s === '4') return { label: '16:00 퇴근 🕒', isNight: false, shiftClass: 'shift-4' };
+      if (s === '2') return { label: '14:00 퇴근 🕒', isNight: false, shiftClass: 'shift-2' };
+      if (s === '12') return { label: '12:00 퇴근 🕒', isNight: false, shiftClass: 'shift-12' };
+      if (s === '진료' || s === '__work__') return { label: '진료 🕒', isNight: false, shiftClass: 'shift-7' };
+
+      // 기타 숫자 입력 시 24시간제로 안전하게 자동 변환
+      const num = parseInt(s, 10);
+      if (!isNaN(num)) {
+        const hour = num < 12 ? num + 12 : num;
+        const timeStr = String(hour).padStart(2, '0') + ':00';
+        return { label: `${timeStr} 퇴근 🕒`, isNight: false, shiftClass: 'shift-default' };
+      }
+      return { label: `${s} 🕒`, isNight: false, shiftClass: 'shift-default' };
     }
 
     function isDoctorWorking(status) {
@@ -1855,6 +1910,7 @@
                 ...meta,
                 status: item.status,
                 shiftLabel: shiftInfo.label,
+                shiftClass: shiftInfo.shiftClass,
                 isNight: shiftInfo.isNight
               };
             })
@@ -1878,7 +1934,7 @@
                 </div>
                 <div class="doc-card-name">${doc.name}</div>
                 <div class="doc-card-sub">${doc.role}</div>
-                <span class="doc-status-badge ${doc.isNight ? 'night' : ''}">${doc.shiftLabel}</span>
+                <span class="doc-status-badge ${doc.shiftClass}">${doc.shiftLabel}</span>
               </div>
             `).join('');
           }
