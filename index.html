@@ -1270,6 +1270,10 @@
             <span class="bullet"></span>
             <span>자보 차트 생성기</span>
           </button>
+          <button class="nav-item" data-app="taCert" data-tab="main" onclick="navigate('taCert', 'main')">
+            <span class="bullet"></span>
+            <span>자보 진단서 작성기</span>
+          </button>
           <button class="nav-item" data-app="txDashboard" data-tab="main" onclick="navigate('txDashboard', 'main')">
             <span class="bullet"></span>
             <span>실시간 치료 현황판</span>
@@ -1629,6 +1633,14 @@
         title="자보 차트 생성기"
       ></iframe>
 
+      <!-- 자보 진단서 작성기 -->
+      <iframe
+        id="frameTaCert"
+        class="app-frame"
+        src="https://junesight.github.io/ta-cetification-maker/"
+        title="자보 진단서 작성기"
+      ></iframe>
+
       <!-- 실시간 치료 현황판 -->
       <iframe
         id="frameTxDashboard"
@@ -1668,6 +1680,7 @@
       schedules: document.getElementById('frameSchedules'),
       incentive: document.getElementById('frameIncentive'),
       taChart: document.getElementById('frameTaChart'),
+      taCert: document.getElementById('frameTaCert'),
       txDashboard: document.getElementById('frameTxDashboard'),
       leanTemplate: document.getElementById('frameLeanTemplate'),
       drugChecker: document.getElementById('frameDrugChecker')
@@ -1677,6 +1690,7 @@
       schedules: 'schedules',
       incentive: 'incentive',
       taChart: 'tools',
+      taCert: 'tools',
       txDashboard: 'tools',
       leanTemplate: 'tools',
       drugChecker: 'tools'
